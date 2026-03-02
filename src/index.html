@@ -6,20 +6,25 @@
     <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed" rel="stylesheet">
   </head>
   <body>
-    <div id="slot">
-      <div id="jackpot">Jackpot</span></div>
-      <div id="reels-container">
-      <div id="reels">
-        <div class="reel"></div>
-        <div class="reel"></div>
-        <div class="reel"></div>
-        
-      </div>
+    <div class="container">
+      <h1 class="text-center mb-4">Slot Machine</h1>
+      <div id="slot" class="card mx-auto p-3" style="max-width:800px;">
+        <div id="jackpot" class="mb-3">Jackpot</div>
+        <div id="reels-container">
+          <div id="reels">
+            <div class="reel"></div>
+            <div class="reel"></div>
+            <div class="reel"></div>
+          </div>
+        </div>
+        <div class="mt-2 text-center">
+          <button id="toggle-paytable" class="btn btn-secondary btn-sm">Show Pay Table</button>
+        </div>
 
      
-      <div id="pay-table"> 
-        <h4>Pay Table</h4>
-        <table class="table table-borderless">
+      <div id="pay-table" class="card mt-3 p-2">
+        <h4 class="mb-2">Pay Table</h4>
+        <table class="table table-sm table-striped table-bordered">
             <thead>
               <tr>
                 <th>Items</th>
@@ -28,102 +33,23 @@
                 <th>Amount</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><img src="assets/symbols/7.png" height="32" width="32"></td>
-                <td>3</td>
-                <td>Any</td>
-                <td>150</td>
-                
-              </tr>
-              <tr>
-                
-                   <td><img src="assets/symbols/3xBAR.png" height="32" width="32"></td>
-                  <td>3</td>
-                  <td>Any</td>
-                  <td>50</td>
-                  
-                
-              </tr>
-               <tr>
-                
-                   <td><img src="assets/symbols/2xBAR.png" height="32" width="32"></td>
-                  <td>3</td>
-                  <td>Any</td>
-                  <td>20</td>
-                  
-                
-              </tr>
-              <tr>
-                
-                  <td><img src="assets/symbols/BAR.png" height="32" width="32"></td>
-                  <td>3</td>
-                  <td>Any</td>
-                  <td>10</td>
-                  
-                
-              </tr>
-              <tr>
-                
-                  <td><img src="assets/symbols/BAR.png" height="32" width="32"></td>
-                  <td>1</td>
-                  <td>Any</td>
-                  <td>5</td>
-                  
-                
-              </tr>
-              <tr>
-                
-                   <td><img src="assets/symbols/Cherry.png" height="32" width="32"></td>
-                  <td>3</td>
-                  <td>1</td>
-                  <td>2000</td>
-                  
-                
-              </tr>
-              <tr>
-                
-                  <td><img src="assets/symbols/Cherry.png" height="32" width="32"></td>
-                  <td>3</td>
-                  <td>2</td>
-                  <td>1000</td>
-                  
-                
-              </tr>
-              <tr>
-                
-                  <td><img src="assets/symbols/Cherry.png" height="32" width="32"></td>
-                  <td>3</td>
-                  <td>3</td>
-                  <td>4000</td>
-                  
-                
-              </tr>
-              <tr>
-                
-                  <td><img src="assets/symbols/Cherry.png" height="32" width="32">
-                    <img src="assets/symbols/7.png" height="32" width="32">
-                  </td>
-                  <td>Combo</td>
-                  <td>Any</td>
-                  <td>75</td>
-                  
-                
-              </tr>
+            <tbody id="pay-table-body">
+              <!-- rows will be filled programmatically by Reward.renderPayTable() -->
             </tbody>
           </table>
       </div>
     </div>
-      <div id="controls">
-        <button type="button" id="spin">SPIN</button>
-        <label>
-          <input type="checkbox" name="autoplay" id="autoplay">
-          Autoplay
-        </label>
-        <label for="balance">
-          <input type="text" name="balance"  id="balance">
-        </label>
-    </div>
+      <div id="controls" class="mt-3 d-flex justify-content-between align-items-center">
+        <button type="button" id="spin" class="btn btn-primary btn-lg">SPIN</button>
+        <div class="form-check">
+          <input type="checkbox" class="form-check-input" name="autoplay" id="autoplay">
+          <label class="form-check-label" for="autoplay">Autoplay</label>
+        </div>
+        <div>
+          <label for="balance" class="mr-2">Balance:</label>
+          <input type="text" name="balance" id="balance" class="form-control d-inline-block" style="width:80px;" readonly>
+        </div>
+      </div>
     <script src="https://cdn.polyfill.io/v2/polyfill.js?features=default,WebAnimations&flags=gated"></script>
   </body>
 </html>

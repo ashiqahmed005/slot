@@ -13,18 +13,62 @@ body {
 
 #reels-container{
   display: flex;
+  overflow: visible;
+  justify-content: center;
 }
+
+#slot.card {
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  width: 90vw;
+  max-width: none;
+}
+
+#jackpot {
+  color: #D5AD6D;
+  font-size: 40px;
+  text-align: center;
+  transition: color 0.3s;
+}
+
+#jackpot.game-over {
+  color: #dc3545;
+} 
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
 #reels {
   display: flex;
-  width: 80%;
-  height: calc((3 / 5) * 100vw);
-  max-height: calc(90vh - 50px);
-  max-width: calc((5 / 3) * (90vh - 50px));
+  width: 100%;
+  max-width: 800px;
+  justify-content: center;
 }
+
+/* ensure each reel fills full height and can shrink */
+.reel {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+}
+
 
 #pay-table{
   /* display: flex; */
-  width: 20%;
+  width: 100%;
+  max-width: 300px;
+  display: none; /* hidden initially, toggle with button */
+}
+
+#controls button {
+  min-width: 120px;
+}
+
+#controls .form-check {
+  margin: 0 1rem;
 }
 #pay-table h4{
   font-size: 16px;
@@ -66,12 +110,6 @@ input[type="checkbox"] {
   height: 40px;
 }
 
-#jackpot {
-  color: #D5AD6D;
-  font-size: 40px;
-  text-align: center;
-}
-
 #slot.inverted .reel {
   transform: scaleY(-1);
 }
@@ -79,6 +117,16 @@ input[type="checkbox"] {
 #slot.inverted .reel > .icons > img {
   transform: scaleY(-1);
 }
+
+input[readonly] {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+.debug {
+  display: none; /* hidden by default */
+}
+
 .table {
   border-collapse: collapse;
   font-size: 14px;
