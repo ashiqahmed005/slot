@@ -16,8 +16,6 @@ lib-cov
 
 # Coverage directory used by tools like istanbul
 coverage
-
-# nyc test coverage
 .nyc_output
 
 # Grunt intermediate storage (http://gruntjs.com/creating-plugins#storing-task-files)
@@ -35,6 +33,8 @@ build/Release
 # Dependency directories
 node_modules/
 jspm_packages/
+package-lock.json
+yarn.lock
 
 # Typescript v1 declaration files
 typings/
@@ -56,7 +56,42 @@ typings/
 
 # dotenv environment variables file
 .env
+.env.local
+.env.*.local
 
-dist/
+# IDE & Editor
 .vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.classpath
+*.sublime-project
+*.sublime-workspace
+
+# Production build
 dist/
+
+# Testing
+.pytest_cache/
+
+# Cypress
+cypress/videos/
+cypress/screenshots/
+
+# Webpack
+.cache/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS
+Thumbs.db
+
+# Misc
+.cache-loader/
+*.pem
